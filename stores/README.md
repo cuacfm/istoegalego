@@ -44,7 +44,7 @@ Estas páxinas están en `web/`, así que só existen en liña cando se publique
 
 ## App Store
 
-- **Bundle ID:** `com.cuacfm.isto_e_galego` (o xerado por Flutter). Se se quere actualizar a app antiga (id 553877905), hai que usar o bundle ID daquela; búscao en App Store Connect e cámbiao en Xcode.
+- **Bundle ID:** `org.cuacfm.istoegalego` (o da app existente na App Store, id 553877905, para que saia como actualización). Hai que asinar co equipo de CUAC FM que ten esa app en App Store Connect.
 - **Dispositivos:** só iPhone (`TARGETED_DEVICE_FAMILY = 1`), así que non fan falla capturas de iPad. No iPad funciona en modo compatibilidade.
 - **Categoría:** Educación. **Prezo:** gratuíta.
 - **Clasificación por idades:** todas as respostas «Ningún» → 4+.
