@@ -76,7 +76,7 @@
       "<p><strong>Isto é Galego</strong> é un traballo de moitos meses feito integramente por persoas voluntarias de CUAC FM 103.4, que puxeron a súa creatividade, o seu esforzo e a súa ilusión no que pretende ser unha ferramenta útil para a nosa lingua propia.</p>" +
       "<p>Agradecemos á Concellería de Mocidade e Normalización Lingüística do Concello da Coruña o seu interese e a súa colaboración.</p>" +
       "<p>Esperamos que vos divirtades escoitando <strong>Isto é Galego</strong> tanto coma nós facéndoo. De ser así, o esforzo pagou a pena. E se non, pois tamén. Seica.</p>" +
-      '<p>Podes descargar o curso completo en <a href="' + url(CURSO.descargas.mp3) + '">MP3</a> ou en <a href="' + url(CURSO.descargas.ogg) + '">OGG</a>. A licenza Creative Commons permíteo.</p></div>';
+      "<p>Podes descargar calquera capítulo en MP3 desde a súa páxina. A licenza Creative Commons permíteo.</p></div>";
   }
 
   function paxInicio() {

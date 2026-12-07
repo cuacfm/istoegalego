@@ -48,7 +48,7 @@ app/            App Flutter (Android e iOS)
   assets/fontes/
 ```
 
-Os audios seguen servíndose desde `https://istoegalego.org/audio/` (ver `audio_base` en `curso.json`).
+Os audios (MP3) están en `web/audio/`, coa mesma estrutura de rutas que tiña o servidor antigo (`audio/mp3/1.mp3`, `audio/secciones/…`). A web lese con rutas relativas; a app descárgaos de `https://istoegalego.org/audio/` (constante `servidorWeb` en `app/lib/modelos.dart`), así que funciona tanto co servidor antigo coma coa web nova publicada alí.
 
 ## Web
 
@@ -82,6 +82,14 @@ Despois do `flutter create`:
 
 - Android: engade `<uses-permission android:name="android.permission.INTERNET"/>` en `android/app/src/main/AndroidManifest.xml`. Para que actualice a app antiga en Google Play, o `applicationId` ten que ser `com.cuacfm.istoegalego.org`.
 - iOS: o audio vai por HTTPS, así que non fai falta tocar `Info.plist`.
+
+## Privacidade e aviso legal
+
+`web/privacidade.html` e `web/aviso-legal.html`, enlazadas desde o pé da web e desde a pestana «Sobre» da app. As tendas piden a URL `https://istoegalego.org/privacidade.html`.
+
+## Tendas
+
+Todo o necesario para Google Play e App Store está en [`stores/`](stores/README.md).
 
 ## Actualizar o contido
 
