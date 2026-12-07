@@ -212,8 +212,13 @@ p { margin: 0; }
 
 /* Pé */
 .pe { background: var(--branco); border-top: 1px solid var(--lina); margin-top: 48px; }
-.pe__dentro { display: flex; flex-wrap: wrap; gap: 8px 32px; padding-block: 28px; font-size: 1rem; color: var(--lousa); }
-.pe a { color: var(--lousa); }
+.pe__dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: 32px; font-size: 1rem; color: var(--lousa); }
+.pe__marca { display: flex; align-items: center; gap: 14px; flex: 1 1 360px; }
+.pe__marca img { flex: 0 0 auto; }
+.pe__ligazons { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.pe__ligazons a { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--atlantico); text-decoration: none; }
+.pe__ligazons a:hover { text-decoration: underline; color: var(--bandeira); }
+.pe a { color: var(--atlantico); }
 
 /* Reprodutor fixo */
 .reprodutor { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--atlantico); color: var(--branco); }
