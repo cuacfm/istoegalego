@@ -12,7 +12,7 @@ saida() { # plataforma carpeta w h
   mkdir -p "$2"
   for p in "${pezas[@]}"; do IFS='|' read -r n t s f <<<"$p"
     u="file://$PWD/xerar/captura.html?w=$3&h=$4&img=../orixinais/$1/$n.png&t=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$t")&s=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$s")&fondo=$f"
-    $CH --headless --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --allow-file-access-from-files --virtual-time-budget=3000 --window-size=$3,$4 --screenshot="$2/$n.png" "$u" 2>/dev/null
+    "$CH" --headless --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --allow-file-access-from-files --virtual-time-budget=3000 --window-size=$3,$4 --screenshot="$2/$n.png" "$u" 2>/dev/null
   done
 }
 saida android android/capturas 1080 1920
