@@ -1,7 +1,7 @@
 name: isto_e_galego
 description: "Isto é Galego: curso de galego en audio, con humor, de CUAC FM."
 publish_to: 'none'
-version: 2.0.0+20
+version: 2.0.0+200
 
 environment:
   sdk: ^3.6.0
