@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="gl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isto é Galego · Curso de galego con retranca</title>
+  <meta name="description" content="Isto é Galego: un curso de galego en audio, con humor, de CUAC FM. Escoita os 13 capítulos e as seccións sen descargar nada.">
+  <meta name="theme-color" content="#0B63CE">
+  <link rel="icon" href="imaxes/simbolo.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/vilamorena.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <meta property="og:title" content="Isto é Galego">
+  <meta property="og:description" content="Curso de galego en audio, con humor, de CUAC FM.">
+  <meta property="og:image" content="imaxes/simbolo.svg">
+</head>
+<body>
+  <a class="saltar" href="#contido">Saltar ao contido</a>
+
+  <header class="cabeceira">
+    <nav class="envoltorio nav" aria-label="Principal">
+      <a class="marca" href="#/" aria-label="Isto é Galego, inicio">
+        <img src="imaxes/simbolo.svg" alt="" width="40" height="40">
+        <span class="marca__texto" aria-hidden="true">isto <span class="e">é</span> galego</span>
+      </a>
+      <ul class="nav__ligazons">
+        <li><a href="#/capitulos">Capítulos</a></li>
+        <li><a href="#/seccions">Seccións</a></li>
+        <li><a href="#/sobre">Sobre o curso</a></li>
+      </ul>
+      <a class="boton boton--escuro" href="#/app">Descarga a app</a>
+    </nav>
+  </header>
+
+  <main id="contido" tabindex="-1">
+    <noscript>
+      <div class="envoltorio aviso">Esta web precisa JavaScript para reproducir os audios. Podes <a href="https://istoegalego.org/audio/istoegalego_mp3.zip">descargar o curso completo en MP3</a>.</div>
+    </noscript>
+  </main>
+
+  <footer class="pe">
+    <div class="envoltorio pe__dentro">
+      <span>Unha produción de <a href="https://cuacfm.org">CUAC FM</a> 103.4 · A Coruña</span>
+      <span><a href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.gl" rel="license">Licenza Creative Commons BY-NC-SA 3.0</a></span>
+      <span>Coa colaboración do Concello da Coruña</span>
+      <span>Seica.</span>
+    </div>
+  </footer>
+
+  <div class="reprodutor" id="reprodutor" role="region" aria-label="Reprodutor" hidden>
+    <div class="envoltorio reprodutor__dentro">
+      <button class="reprodutor__play" id="r-play" type="button" aria-label="Reproducir">
+        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+      <button class="reprodutor__salto" id="r-atras" type="button" aria-label="Atrasar 15 segundos">−15</button>
+      <div class="reprodutor__info">
+        <a class="reprodutor__titulo" id="r-titulo" href="#/"></a>
+        <span class="reprodutor__sub" id="r-sub"></span>
+      </div>
+      <div class="reprodutor__barra">
+        <span id="r-tempo" class="reprodutor__tempo">0:00</span>
+        <input id="r-progreso" type="range" min="0" max="1000" value="0" step="1" aria-label="Posición do audio">
+        <span id="r-duracion" class="reprodutor__tempo">0:00</span>
+      </div>
+      <button class="reprodutor__salto" id="r-adiante" type="button" aria-label="Adiantar 15 segundos">+15</button>
+      <button class="reprodutor__velocidade" id="r-velocidade" type="button" aria-label="Velocidade de reprodución">1×</button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none"></audio>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
