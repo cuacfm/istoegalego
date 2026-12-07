@@ -10,6 +10,9 @@ Curso de galego en audio, con humor, de CUAC FM 103.4 (A Coruña). Nova versión
   <img src="docs/capturas/web-escritorio.png" width="49%" alt="Web: portada con capítulos">
   <img src="docs/capturas/web-seccion.png" width="49%" alt="Web: sección Galegotrón">
 </p>
+<p>
+  <img src="docs/capturas/web-movil.png" width="24%" alt="Web no móbil: portada">
+</p>
 
 ### Android
 
