@@ -1,0 +1,7 @@
+# Enderezos da web antiga (PHP) cara ás páxinas novas.
+# Apache con mod_alias. Se o servidor non le .htaccess, os ficheiros .php fan o mesmo.
+RedirectMatch 301 ^/escoitar\.php$ /#/capitulos
+RedirectMatch 301 ^/seccions\.php$ /#/seccions
+RedirectMatch 301 ^/android\.php$ /#/android
+RedirectMatch 301 ^/iphone\.php$ /#/iphone
+RedirectMatch 301 ^/index\.php$ /

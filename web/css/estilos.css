@@ -118,6 +118,7 @@ p { margin: 0; }
 .heroe__texto { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .heroe__antetitulo { font-weight: 700; color: var(--bandeira); }
 .heroe__destaque { display: inline-block; background: var(--millo); padding: .08em .22em .04em; margin: .18em 0 .12em; line-height: 1; border-radius: 14px; }
+.sen-corte { white-space: nowrap; }
 .heroe__entrada { font-size: 1.3rem; max-width: 36ch; }
 .heroe__accions { display: flex; flex-wrap: wrap; gap: 12px; }
 .heroe__simbolo { flex: 1 1 240px; display: flex; justify-content: center; }
@@ -129,7 +130,6 @@ p { margin: 0; }
 
 /* Grellas */
 .grella { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 0; margin: 0; list-style: none; }
-.grella--seccions { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 
 .capitulo {
   display: flex; align-items: center; gap: 16px; padding: 18px;
@@ -148,15 +148,46 @@ p { margin: 0; }
 .capitulo__meta { color: var(--lousa); font-size: 1rem; }
 .capitulo--escoitado .capitulo__num { background: var(--bandeira); color: var(--branco); }
 
+.grella-extra { list-style: none; margin: 16px 0 0; padding: 0; display: flex; justify-content: center; }
+.grella-extra li { width: min(100%, 420px); }
+.capitulo--extra { background: var(--millo); }
+.capitulo--extra .capitulo__meta { color: var(--atlantico); }
+.capitulo--extra:hover { box-shadow: 0 0 0 3px var(--atlantico) inset; }
+
+/* Seccións: tres columnas iguais en escritorio, dúas en tableta, unha no móbil */
+.grella--seccions { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 960px) { .grella--seccions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grella--seccions { grid-template-columns: 1fr; } }
+.grella--seccions > li { display: flex; }
 .seccion-tarxeta {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-  min-height: 150px; padding: 20px; border-radius: var(--raio-tarxeta);
-  color: var(--atlantico); text-decoration: none;
+  flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px;
+  padding: 24px; border-radius: var(--raio-tarxeta); background: var(--cor);
+  color: var(--atlantico); text-decoration: none; transition: transform .15s ease;
 }
-.seccion-tarxeta:hover { box-shadow: 0 0 0 3px var(--atlantico) inset; color: var(--atlantico); }
-.seccion-tarxeta svg { width: 36px; height: 36px; fill: none; stroke: var(--atlantico); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.seccion-tarxeta__nome { font-family: var(--titulos); font-size: 1.5rem; line-height: 1.15; }
-.seccion-tarxeta__conta { font-size: 1rem; }
+.seccion-tarxeta:hover { color: var(--atlantico); transform: translateY(-3px); box-shadow: 0 0 0 3px var(--atlantico) inset; }
+.seccion-tarxeta__cabeza { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.seccion-tarxeta__icona { width: 56px; height: 56px; border-radius: 999px; background: var(--branco); display: grid; place-items: center; }
+.seccion-tarxeta svg { width: 30px; height: 30px; fill: none; stroke: var(--atlantico); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.seccion-tarxeta__conta { font-size: 1rem; font-weight: 700; background: rgba(255,255,255,.65); border-radius: 999px; padding: 4px 12px; }
+.seccion-tarxeta__nome { font-family: var(--titulos); font-size: 1.9rem; line-height: 1.1; }
+.seccion-tarxeta__desc { font-size: 1.05rem; flex: 1 1 auto; }
+.seccion-tarxeta__ir { font-weight: 700; margin-top: 6px; }
+
+/* App */
+.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.app-tarxeta { background: var(--branco); border-radius: var(--raio-panel); padding: 28px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.app-tarxeta h2 { font-size: 2rem; }
+.distintivo {
+  display: inline-flex; flex-direction: column; justify-content: center; min-height: 52px; min-width: 168px;
+  padding: 6px 18px; border-radius: 12px; background: #000; color: var(--branco); text-decoration: none; line-height: 1.15;
+  border: 2px solid #000;
+}
+.distintivo:hover { color: var(--branco); border-color: var(--millo); }
+.distintivo__pre { font-size: .8rem; }
+.distintivo__tenda { font-size: 1.25rem; font-weight: 700; }
+.panel-app .distintivo { border-color: var(--atlantico-3); }
+.panel-app__nota { font-size: 1rem; }
+.panel-app__nota a { color: var(--millo); }
 
 /* Páxina de capítulo ou sección */
 .ficha { display: flex; flex-wrap: wrap; gap: 32px; padding-block: 48px; align-items: flex-start; }
@@ -212,8 +243,14 @@ p { margin: 0; }
 
 /* Pé */
 .pe { background: var(--branco); border-top: 1px solid var(--lina); margin-top: 48px; }
-.pe__dentro { display: flex; flex-wrap: wrap; gap: 8px 32px; padding-block: 28px; font-size: 1rem; color: var(--lousa); }
-.pe a { color: var(--lousa); }
+.pe__dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: 32px; font-size: 1rem; color: var(--lousa); }
+.pe__marca { display: flex; align-items: center; gap: 14px; flex: 1 1 360px; }
+.pe__marca img { flex: 0 0 auto; }
+.pe__ligazons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.pe__cc img { display: block; }
+.pe__ligazons a { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--atlantico); text-decoration: none; }
+.pe__ligazons a:hover { text-decoration: underline; color: var(--bandeira); }
+.pe a { color: var(--atlantico); }
 
 /* Reprodutor fixo */
 .reprodutor { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--atlantico); color: var(--branco); }
@@ -237,6 +274,8 @@ p { margin: 0; }
 .reprodutor__barra { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; }
 .reprodutor__tempo { font-size: .95rem; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: center; }
 .reprodutor input[type="range"] { flex: 1 1 auto; accent-color: var(--millo); height: 28px; cursor: pointer; }
+
+@media (max-width: 900px) { .nav__ligazons .nav__externa { display: none; } }
 
 @media (max-width: 640px) {
   .nav { gap: 8px 20px; }
