@@ -67,8 +67,8 @@
   function panelApp() {
     return '<aside class="panel-app" id="app" aria-labelledby="titulo-app"><h2 id="titulo-app">Lévao no peto</h2>' +
       "<p>App para Android e iPhone, para escoitar o curso onde queiras.</p>" +
-      '<div class="panel-app__botons"><a class="boton boton--millo" href="#/app">Google Play</a>' +
-      '<a class="boton boton--millo" href="#/app">App Store</a></div></aside>';
+      '<div class="panel-app__botons"><a class="boton boton--millo" href="https://play.google.com/store/apps/details?id=com.cuacfm.istoegalego.org" rel="noopener">Google Play</a>' +
+      '<a class="boton boton--millo" href="https://apps.apple.com/es/app/isto-%C3%A9-galego/id553877905" rel="noopener">App Store</a></div></aside>';
   }
   function textoSobre() {
     return '<div class="sobre__texto"><h2>“Por que non facemos un curso de galego?”</h2>' +
