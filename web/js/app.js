@@ -57,24 +57,54 @@
       '<span class="capitulo__meta">' + meta + "</span></span></a></li>";
   }
   function tarxetaSeccion(s) {
-    return '<li><a class="seccion-tarxeta" style="background:' + s.cor + '" href="#/seccion/' + s.id + '">' +
-      icona(s.id) + '<span><span class="seccion-tarxeta__nome">' + esc(s.nome) + "</span><br>" +
-      '<span class="seccion-tarxeta__conta">' + s.pezas.length + " audios</span></span></a></li>";
+    return '<li><a class="seccion-tarxeta" style="--cor:' + s.cor + '" href="#/seccion/' + s.id + '">' +
+      '<span class="seccion-tarxeta__cabeza"><span class="seccion-tarxeta__icona">' + icona(s.id) + "</span>" +
+      '<span class="seccion-tarxeta__conta">' + s.pezas.length + " audios</span></span>" +
+      '<span class="seccion-tarxeta__nome">' + esc(s.nome) + "</span>" +
+      '<span class="seccion-tarxeta__desc">' + esc(s.descricion) + "</span>" +
+      '<span class="seccion-tarxeta__ir" aria-hidden="true">Escoitar →</span></a></li>';
   }
-  function listaCapitulos() { return '<ul class="grella">' + CURSO.capitulos.map(tarxetaCapitulo).join("") + "</ul>"; }
+  function listaCapitulos() {
+    var normais = CURSO.capitulos.filter(function (c) { return c.id !== "extra"; });
+    var extra = capitulo("extra");
+    return '<ul class="grella">' + normais.map(tarxetaCapitulo).join("") + "</ul>" +
+      (extra ? '<ul class="grella-extra">' + tarxetaCapitulo(extra).replace('class="capitulo', 'class="capitulo capitulo--extra') + "</ul>" : "");
+  }
   function listaSeccions() { return '<ul class="grella grella--seccions">' + CURSO.seccions.map(tarxetaSeccion).join("") + "</ul>"; }
 
+  var TENDAS = {
+    android: { nome: "Android", tenda: "Google Play", url: "https://play.google.com/store/apps/details?id=com.cuacfm.istoegalego.org", esmarfon: "esmárfon" },
+    iphone: { nome: "iPhone", tenda: "App Store", url: "https://apps.apple.com/es/app/isto-%C3%A9-galego/id553877905", esmarfon: "esmárfon da manzanita" }
+  };
+  function distintivo(t) {
+    return '<a class="distintivo" href="' + t.url + '" rel="noopener"><span class="distintivo__pre">' +
+      (t.tenda === "App Store" ? "Descárgao na" : "Dispoñible en") + '</span><span class="distintivo__tenda">' + t.tenda + "</span></a>";
+  }
   function panelApp() {
     return '<aside class="panel-app" id="app" aria-labelledby="titulo-app"><h2 id="titulo-app">Lévao no peto</h2>' +
-      "<p>App para Android e iPhone, para escoitar o curso onde queiras.</p>" +
-      '<div class="panel-app__botons"><a class="boton boton--millo" href="https://play.google.com/store/apps/details?id=com.cuacfm.istoegalego.org" rel="noopener">Google Play</a>' +
-      '<a class="boton boton--millo" href="https://apps.apple.com/es/app/isto-%C3%A9-galego/id553877905" rel="noopener">App Store</a></div></aside>';
+      "<p>É que estamos xa no século XXI. Agora todo o mundo vai co seu esmárfon polo mundo adiante e, claro, nós non podiamos ser menos.</p>" +
+      '<div class="panel-app__botons">' + distintivo(TENDAS.android) + distintivo(TENDAS.iphone) + "</div>" +
+      '<p class="panel-app__nota">É totalmente gratuíta, como o curso. <a href="#/app">Máis sobre a app</a></p></aside>';
+  }
+  function paxApp(foco) {
+    var orde = foco === "iphone" ? ["iphone", "android"] : ["android", "iphone"];
+    var tarxetas = orde.map(function (k) {
+      var t = TENDAS[k];
+      return '<article class="app-tarxeta" id="' + k + '"><h2>Dende ' + t.nome + "</h2>" +
+        "<p>É que estamos xa no século XXI. Agora todo o mundo vai co seu " + t.esmarfon + " polo mundo adiante e, claro, nós non podiamos ser menos.</p>" +
+        "<p>Fai clic no botón e descarga o aplicativo para " + t.nome + ". É totalmente gratuíto, como o curso.</p>" +
+        distintivo(t) + "</article>";
+    }).join("");
+    return '<section class="envoltorio bloque"><div class="bloque__cabeza"><h1>Escoita o curso no móbil</h1>' +
+      "<p>Os mesmos capítulos e seccións, no peto e sen custo ningún.</p></div>" +
+      '<div class="apps">' + tarxetas + "</div></section>";
   }
   function textoSobre() {
-    return '<div class="sobre__texto"><h2>“Por que non facemos un curso de galego?”</h2>' +
+    return '<div class="sobre__texto"><h2>“¿Por qué no hacemos un curso de gallego?”</h2>' +
       "<p>Dixo Borji. E todo comezou.</p>" +
-      "<p><strong>Isto é Galego</strong> é un traballo de moitos meses feito integramente por persoas voluntarias de CUAC FM 103.4, que puxeron a súa creatividade, o seu esforzo e a súa ilusión no que pretende ser unha ferramenta útil para a nosa lingua propia.</p>" +
-      "<p>Agradecemos á Concellería de Mocidade e Normalización Lingüística do Concello da Coruña o seu interese e a súa colaboración.</p>" +
+      "<p>O resto das cuestións foron caendo polo seu propio peso: É útil e necesario un curso de galego na Galiza? Seremos capaces de facer a produción? Conseguiremos financiamento para facelo? É o lacón con grelos consubstancial á galeguidade? Por que se lle ocorreu a idea a un de Ibiza e non a un de Monforte? Tedes a resposta á maior parte destas preguntas nesta páxina web (a do lacón non, por evidente).</p>" +
+      "<p>Igual semella pouca cousa, pero <strong>Isto é Galego</strong> é un traballo de moitos meses, feito integramente por persoas <strong>voluntarias</strong> de CUAC FM 103.4 que puxeron a súa creatividade, o seu esforzo e a súa ilusión no que pretendemos que sexa unha ferramenta útil para a nosa lingua propia.</p>" +
+      "<p>Tamén queremos agradecer á Concellería de Mocidade e Normalización Lingüística do Concello da Coruña o seu interese e a súa colaboración.</p>" +
       "<p>Esperamos que vos divirtades escoitando <strong>Isto é Galego</strong> tanto coma nós facéndoo. De ser así, o esforzo pagou a pena. E se non, pois tamén. Seica.</p>" +
       "<p>Podes descargar calquera capítulo en MP3 desde a súa páxina, ou o curso completo nun ZIP: " +
       '<a href="' + CURSO.descargas.mp3 + '">MP3 (' + CURSO.descargas.mp3_mb + ' MB)</a> ou ' +
@@ -88,7 +118,7 @@
       : '<a class="boton boton--primario" href="#/capitulo/1">' + PLAY + "Escoitar o capítulo 1</a>";
     return '<section class="envoltorio heroe"><div class="heroe__texto">' +
       '<p class="heroe__antetitulo">Un curso de galego en audio de CUAC FM</p>' +
-      '<h1>Aprende galego <span class="heroe__destaque">rindo</span>.</h1>' +
+      '<h1>Aprende galego <span class="sen-corte"><span class="heroe__destaque">rindo</span>.</span></h1>' +
       '<p class="heroe__entrada">Doce capítulos e un extra, cheos de adiviñas, robots, historias que non che contaron e unha tal Rebeca McKenna. Escóitao aquí mesmo, sen descargar nada.</p>' +
       '<div class="heroe__accions">' + accion + '<a class="boton boton--contorno" href="#/capitulos">Ver todos</a></div></div>' +
       '<div class="heroe__simbolo"><img src="imaxes/simbolo.svg" alt="" width="300" height="300"></div></section>' +
@@ -154,7 +184,8 @@
     if (r.length === 0) html = paxInicio();
     else if (r[0] === "capitulos") { html = paxCapitulos(); titulo = "Capítulos · Isto é Galego"; }
     else if (r[0] === "seccions") { html = paxSeccions(); titulo = "Seccións · Isto é Galego"; }
-    else if (r[0] === "sobre" || r[0] === "app") { html = paxSobre(); titulo = "Sobre o curso · Isto é Galego"; if (r[0] === "app") foco = "app"; }
+    else if (r[0] === "sobre") { html = paxSobre(); titulo = "Sobre o curso · Isto é Galego"; }
+    else if (r[0] === "app" || r[0] === "android" || r[0] === "iphone") { html = paxApp(r[0]); titulo = "A app · Isto é Galego"; }
     else if (r[0] === "capitulo") { html = paxCapitulo(r[1]); var c = capitulo(r[1]); if (c) titulo = c.titulo + " · Isto é Galego"; }
     else if (r[0] === "seccion") { html = paxSeccion(r[1], r[2]); var s = seccion(r[1]); if (s) titulo = s.nome + " · Isto é Galego"; if (r[2]) foco = "peza-" + r[2]; }
     if (html === null) html = '<section class="envoltorio bloque"><h1>Non atopamos esta páxina</h1><p><a href="#/">Volver ao inicio</a></p></section>';
@@ -167,7 +198,7 @@
     if (r.length) main.focus({ preventScroll: true });
   }
   function marcarNav(base) {
-    var mapa = { capitulos: "capitulos", capitulo: "capitulos", seccions: "seccions", seccion: "seccions", sobre: "sobre" };
+    var mapa = { capitulos: "capitulos", capitulo: "capitulos", seccions: "seccions", seccion: "seccions", sobre: "sobre", app: "app", android: "app", iphone: "app" };
     document.querySelectorAll(".nav__ligazons a").forEach(function (a) {
       if (a.getAttribute("href") === "#/" + mapa[base]) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
