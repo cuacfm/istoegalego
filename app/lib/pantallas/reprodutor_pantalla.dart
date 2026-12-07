@@ -73,27 +73,28 @@ class ReprodutorPantalla extends StatelessWidget {
                       _Posicion(reprodutor: r),
                       const SizedBox(height: 16),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Cores.branco,
-                              side: const BorderSide(color: Cores.ceo, width: 2),
-                              minimumSize: const Size(64, 48),
-                              shape: const StadiumBorder(),
-                            ),
-                            onPressed: r.seguinteVelocidade,
-                            child: Text(
-                              '${r.velocidade.toString().replaceAll('.0', '').replaceAll('.', ',')}×',
-                              semanticsLabel: 'Velocidade ${r.velocidade}',
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-                            ),
-                          ),
                           _Salto(icona: Icons.fast_rewind_rounded, texto: 'Atrasar 15 segundos', onPressed: () => r.saltar(-15)),
                           const BotonPlay(tamano: 84),
                           _Salto(icona: Icons.fast_forward_rounded, texto: 'Adiantar 15 segundos', onPressed: () => r.saltar(15)),
-                          const SizedBox(width: 64),
                         ],
+                      ),
+                      const SizedBox(height: 16),
+                      Center(
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Cores.branco,
+                            side: const BorderSide(color: Cores.ceo, width: 2),
+                            minimumSize: const Size(64, 48),
+                            shape: const StadiumBorder(),
+                          ),
+                          onPressed: r.seguinteVelocidade,
+                          child: Text(
+                            'Velocidade ${r.velocidade.toString().replaceAll('.0', '').replaceAll('.', ',')}×',
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                          ),
+                        ),
                       ),
                     ],
                   ),

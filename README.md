@@ -2,6 +2,36 @@
 
 Curso de galego en audio, con humor, de CUAC FM 103.4 (A Coruña). Nova versión 2026: web e apps para Android e iOS coa mesma identidade.
 
+## Capturas
+
+### Web
+
+<p>
+  <img src="docs/capturas/web-escritorio.png" width="49%" alt="Web: portada con capítulos">
+  <img src="docs/capturas/web-seccion.png" width="49%" alt="Web: sección Galegotrón">
+</p>
+<p>
+  <img src="docs/capturas/web-movil.png" width="24%" alt="Web no móbil: portada">
+</p>
+
+### Android
+
+<p>
+  <img src="docs/capturas/android-inicio.png" width="24%" alt="Android: capítulos">
+  <img src="docs/capturas/android-seccions.png" width="24%" alt="Android: seccións">
+  <img src="docs/capturas/android-adivina.png" width="24%" alt="Android: sección Adiviña">
+  <img src="docs/capturas/android-reprodutor.png" width="24%" alt="Android: reprodutor co capítulo 1">
+</p>
+
+### iOS
+
+<p>
+  <img src="docs/capturas/ios-inicio.png" width="24%" alt="iOS: capítulos">
+  <img src="docs/capturas/ios-seccions.png" width="24%" alt="iOS: seccións">
+  <img src="docs/capturas/ios-adivina.png" width="24%" alt="iOS: sección Adiviña">
+  <img src="docs/capturas/ios-reprodutor.png" width="24%" alt="iOS: reprodutor co capítulo 1">
+</p>
+
 ## Estrutura
 
 ```

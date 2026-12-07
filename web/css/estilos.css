@@ -202,6 +202,14 @@ p { margin: 0; }
 
 .aviso { padding: 24px; margin-block: 24px; background: var(--s-adivina); border-radius: 16px; }
 
+/* Páxinas legais */
+.legal { max-width: 75ch; padding-block: 48px; }
+.legal h1 { margin-bottom: 8px; }
+.legal h2 { font-size: 1.6rem; margin: 36px 0 12px; }
+.legal h3 { font-family: var(--texto); font-weight: 700; font-size: 1.15rem; margin: 20px 0 8px; }
+.legal p, .legal ul { margin: 0 0 12px; }
+.legal__data { color: var(--lousa); }
+
 /* Pé */
 .pe { background: var(--branco); border-top: 1px solid var(--lina); margin-top: 48px; }
 .pe__dentro { display: flex; flex-wrap: wrap; gap: 8px 32px; padding-block: 28px; font-size: 1rem; color: var(--lousa); }

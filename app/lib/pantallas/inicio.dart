@@ -147,7 +147,7 @@ class _Seccions extends StatelessWidget {
                           children: [
                             Text(s.nome,
                                 style: const TextStyle(
-                                    fontFamily: fonteTitulos, fontSize: 22, height: 1.1, color: Cores.atlantico)),
+                                    fontFamily: fonteTitulos, fontSize: 18, height: 1.15, color: Cores.atlantico)),
                             const SizedBox(height: 4),
                             Text('${s.pezas.length} audios', style: const TextStyle(fontSize: 15)),
                           ],

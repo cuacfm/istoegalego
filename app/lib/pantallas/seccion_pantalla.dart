@@ -14,7 +14,11 @@ class SeccionPantalla extends StatelessWidget {
   Widget build(BuildContext context) {
     final cor = Cores.desdeHex(seccion.cor);
     return Scaffold(
-      appBar: AppBar(backgroundColor: cor, title: Text(seccion.nome, style: const TextStyle(fontFamily: fonteTitulos, fontSize: 24))),
+      appBar: AppBar(
+          backgroundColor: cor,
+          scrolledUnderElevation: 2,
+          surfaceTintColor: Colors.transparent,
+          title: Text(seccion.nome, style: const TextStyle(fontFamily: fonteTitulos, fontSize: 24))),
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
