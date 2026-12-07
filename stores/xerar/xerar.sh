@@ -16,5 +16,6 @@ saida() { # plataforma carpeta w h
   done
 }
 saida android android/capturas 1080 1920
+saida ios ios/capturas-6.3 1206 2622
 saida ios ios/capturas-6.9 1320 2868
 saida ios ios/capturas-6.5 1284 2778

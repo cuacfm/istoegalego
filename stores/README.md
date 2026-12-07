@@ -10,6 +10,7 @@ stores/
     capturas/                      Teléfono, 1080×1920 (9:16), 4 capturas
   ios/
     icona-1024.png                 Icona da App Store (1024×1024, sen alfa)
+    capturas-6.3/                  iPhone 6,1"/6,3" (1206×2622), 4 capturas
     capturas-6.9/                  iPhone 6,9" (1320×2868), 4 capturas
     capturas-6.5/                  iPhone 6,5" (1284×2778), 4 capturas
   textos/
@@ -50,7 +51,7 @@ Estas páxinas están en `web/`, así que só existen en liña cando se publique
 - **Clasificación por idades:** todas as respostas «Ningún» → 4+.
 - **Privacidade da app:** «Non se recollen datos».
 - **Cifrado (export compliance):** só usa HTTPS do sistema → «Non» ao cifrado propio. Podes engadir `ITSAppUsesNonExemptEncryption = NO` en `Info.plist` para non responder en cada versión.
-- **Capturas:** `ios/capturas-6.9/` (obrigatorias) e `ios/capturas-6.5/` (opcionais).
+- **Capturas:** usa a carpeta que corresponda ao tamaño que pida App Store Connect: `ios/capturas-6.3/` (iPhone 6,1"/6,3", 1206×2622), `ios/capturas-6.9/` (1320×2868) ou `ios/capturas-6.5/` (1284×2778).
 - **Copyright:** © 2026 CUAC FM.
 
 ## Antes de enviar
