@@ -67,6 +67,9 @@ class Seccion {
   final List<Pista> pezas;
 }
 
+/// Onde está publicada a web (e, dentro dela, a carpeta audio/).
+const servidorWeb = 'https://istoegalego.org/';
+
 class Curso {
   Curso({required this.audioBase, required this.capitulos, required this.seccions});
 
@@ -77,8 +80,10 @@ class Curso {
   /// Os mesmos datos que usa a web (web/datos/curso.json).
   static Future<Curso> cargar() async {
     final j = jsonDecode(await rootBundle.loadString('assets/datos/curso.json')) as Map<String, dynamic>;
+    final base = j['audio_base'] as String;
     return Curso(
-      audioBase: j['audio_base'],
+      // A web usa rutas relativas (audio/…); a app descárgaos da web publicada.
+      audioBase: base.startsWith('http') ? base : '$servidorWeb$base',
       capitulos: (j['capitulos'] as List).map((c) => Capitulo.desdeJson(c)).toList(),
       seccions: (j['seccions'] as List).map((s) => Seccion.desdeJson(s)).toList(),
     );

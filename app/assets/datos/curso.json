@@ -1,11 +1,7 @@
 {
  "nome": "Isto é Galego",
  "lema": "Curso de galego con retranca",
- "audio_base": "https://istoegalego.org/audio/",
- "descargas": {
-  "mp3": "istoegalego_mp3.zip",
-  "ogg": "istoegalego_ogg.zip"
- },
+ "audio_base": "audio/",
  "licenza": "Creative Commons BY-NC-SA 3.0",
  "capitulos": [
   {
@@ -507,5 +503,11 @@
     }
    ]
   }
- ]
+ ],
+ "descargas": {
+  "mp3": "https://github.com/ficiverson/istoegalego/releases/download/audios-v1/istoegalego_mp3.zip",
+  "mp3_mb": 222,
+  "ogg": "https://github.com/ficiverson/istoegalego/releases/download/audios-v1/istoegalego_ogg.zip",
+  "ogg_mb": 309
+ }
 }

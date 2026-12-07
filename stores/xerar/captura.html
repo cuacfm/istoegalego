@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Compón unha captura de tenda. Uso: captura.html?w=1080&h=1920&img=../orixinais/android/01-capitulos.png&t=Texto&fondo=bandeira -->
+<html lang="gl"><head><meta charset="utf-8"><style>
+@font-face{font-family:VM;src:url(../../web/fontes/vilamorena.woff2)}
+@font-face{font-family:AT;src:url(../../web/fontes/atkinson-700.woff2);font-weight:700}
+html,body{margin:0;overflow:hidden}
+.c{position:relative;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;overflow:hidden}
+.t{font-family:VM;text-align:center;line-height:1.05;white-space:pre-line}
+.s{font-family:AT;font-weight:700;text-align:center}
+img{display:block;box-shadow:0 30px 80px rgba(14,42,71,.35)}
+</style></head><body><div class="c" id="c"><div class="t" id="t"></div><div class="s" id="s"></div><img id="i" alt=""></div>
+<script>
+const q=new URLSearchParams(location.search), W=+q.get('w'), H=+q.get('h');
+const F={bandeira:['#0B63CE','#FFFFFF','#FFE7A3'],atlantico:['#0E2A47','#FFFFFF','#FFC93C'],millo:['#FFC93C','#0E2A47','#0E2A47']}[q.get('fondo')||'bandeira'];
+const c=document.getElementById('c'),t=document.getElementById('t'),s=document.getElementById('s'),i=document.getElementById('i');
+Object.assign(c.style,{width:W+'px',height:H+'px',background:F[0],paddingTop:(H*0.06)+'px'});
+t.textContent=q.get('t');Object.assign(t.style,{color:F[1],fontSize:(W*0.085)+'px',padding:'0 '+(W*0.07)+'px'});
+s.textContent=q.get('s')||'';Object.assign(s.style,{color:F[2],fontSize:(W*0.038)+'px',marginTop:(H*0.015)+'px'});
+i.onload=()=>{const top=H*0.27,alto=H-top;const ih=alto*1.0,iw=ih*i.naturalWidth/i.naturalHeight;
+ Object.assign(i.style,{position:'absolute',top:top+'px',left:((W-iw)/2)+'px',width:iw+'px',height:ih+'px',borderRadius:(iw*0.075)+'px '+(iw*0.075)+'px 0 0'});document.title='ok'};
+i.src=q.get('img');
+</script></body></html>

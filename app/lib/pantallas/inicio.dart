@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../main.dart';
 import '../modelos.dart';
@@ -194,7 +195,34 @@ class _Sobre extends StatelessWidget {
             style: t.bodyLarge),
         const SizedBox(height: 20),
         Text('Unha produción de CUAC FM · A Coruña\nLicenza Creative Commons BY-NC-SA 3.0', style: t.bodySmall),
+        const SizedBox(height: 12),
+        const _Ligazon(texto: 'Política de privacidade', url: 'https://istoegalego.org/privacidade.html'),
+        const _Ligazon(texto: 'Aviso legal e condicións de uso', url: 'https://istoegalego.org/aviso-legal.html'),
+        const _Ligazon(texto: 'CUAC FM', url: 'https://cuacfm.org'),
       ],
     );
   }
+}
+
+class _Ligazon extends StatelessWidget {
+  const _Ligazon({required this.texto, required this.url});
+
+  final String texto;
+  final String url;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.zero,
+            minimumSize: const Size(48, 48),
+            foregroundColor: Cores.bandeira,
+            textStyle: const TextStyle(fontFamily: fonteTexto, fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+          onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+          icon: const Icon(Icons.open_in_new_rounded, size: 20),
+          label: Text(texto),
+        ),
+      );
 }

@@ -117,7 +117,7 @@ p { margin: 0; }
 .heroe { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-block: 64px 48px; }
 .heroe__texto { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .heroe__antetitulo { font-weight: 700; color: var(--bandeira); }
-.heroe__destaque { background: var(--millo); padding: 0 .2em; border-radius: 12px; }
+.heroe__destaque { display: inline-block; background: var(--millo); padding: .08em .22em .04em; margin: .18em 0 .12em; line-height: 1; border-radius: 14px; }
 .heroe__entrada { font-size: 1.3rem; max-width: 36ch; }
 .heroe__accions { display: flex; flex-wrap: wrap; gap: 12px; }
 .heroe__simbolo { flex: 1 1 240px; display: flex; justify-content: center; }
