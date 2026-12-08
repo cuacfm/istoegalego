@@ -87,6 +87,13 @@ p { margin: 0; }
 }
 .saltar:focus { top: 12px; }
 
+/* Barra de redes (igual que a de cuacfm.org) */
+.redes { background: var(--branco); border-bottom: 1px solid var(--lina); }
+.redes__lista { display: flex; gap: 22px; list-style: none; margin: 0 auto; padding-block: 8px; }
+.redes__lista a { display: grid; place-items: center; width: 28px; height: 28px; color: var(--atlantico); }
+.redes__lista a:hover { color: var(--bandeira); }
+.redes__lista svg { width: 22px; height: 22px; fill: currentColor; }
+
 /* Cabeceira */
 .cabeceira { background: var(--branco); border-bottom: 1px solid var(--lina); position: sticky; top: 0; z-index: 10; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 12px; }
