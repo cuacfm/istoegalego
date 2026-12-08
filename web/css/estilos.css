@@ -249,7 +249,7 @@ p { margin: 0; }
 .legal__data { color: var(--lousa); }
 
 /* Pé */
-.pe { margin-top: 64px; background: var(--branco); border-top: 2px solid var(--millo); }
+.pe { margin-top: 64px; background: var(--branco); border-top: 1px solid var(--millo); }
 .pe__arriba { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding-block: 36px; }
 .pe__cuac { flex: 0 0 auto; }
 .pe__cuac img { width: 240px; max-width: 100%; height: auto; }
