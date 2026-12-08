@@ -73,8 +73,8 @@
   function listaSeccions() { return '<ul class="grella grella--seccions">' + CURSO.seccions.map(tarxetaSeccion).join("") + "</ul>"; }
 
   var TENDAS = {
-    android: { nome: "Android", tenda: "Google Play", url: "https://play.google.com/store/apps/details?id=com.cuacfm.istoegalego.org", esmarfon: "esmárfon" },
-    iphone: { nome: "iPhone", tenda: "App Store", url: "https://apps.apple.com/es/app/isto-%C3%A9-galego/id553877905", esmarfon: "esmárfon da manzanita" }
+    android: { nome: "Android", tenda: "Google Play", url: "https://play.google.com/store/apps/details?id=com.cuacfm.istoegalego.org", texto: "Se o teu móbil ten un robotiño verde, este é o teu sitio. O curso enteiro sempre á man e sen gastar un peso." },
+    iphone: { nome: "iPhone", tenda: "App Store", url: "https://apps.apple.com/es/app/isto-%C3%A9-galego/id553877905", texto: "Se o teu móbil leva unha mazá trincada, tranquilo: non é das do país, pero tamén vale. Descárgaa, que é de balde." }
   };
   function distintivo(t) {
     return '<a class="distintivo" href="' + t.url + '" rel="noopener"><span class="distintivo__pre">' +
@@ -82,7 +82,7 @@
   }
   function panelApp() {
     return '<aside class="panel-app" id="app" aria-labelledby="titulo-app"><h2 id="titulo-app">Lévao no peto</h2>' +
-      "<p>É que estamos xa no século XXI. Agora todo o mundo vai co seu esmárfon polo mundo adiante e, claro, nós non podiamos ser menos.</p>" +
+      "<p>Xa o dicía a avoa: «Ese teléfono para algo bo había servir». Pois mira.</p>" +
       '<div class="panel-app__botons">' + distintivo(TENDAS.android) + distintivo(TENDAS.iphone) + "</div>" +
       '<p class="panel-app__nota">É totalmente gratuíta, como o curso. <a href="#/app">Máis sobre a app</a></p></aside>';
   }
@@ -91,8 +91,7 @@
     var tarxetas = orde.map(function (k) {
       var t = TENDAS[k];
       return '<article class="app-tarxeta" id="' + k + '"><h2>Dende ' + t.nome + "</h2>" +
-        "<p>É que estamos xa no século XXI. Agora todo o mundo vai co seu " + t.esmarfon + " polo mundo adiante e, claro, nós non podiamos ser menos.</p>" +
-        "<p>Fai clic no botón e descarga o aplicativo para " + t.nome + ". É totalmente gratuíto, como o curso.</p>" +
+        "<p>" + t.texto + "</p>" +
         distintivo(t) + "</article>";
     }).join("");
     return '<section class="envoltorio bloque"><div class="bloque__cabeza"><h1>Escoita o curso no móbil</h1>' +
