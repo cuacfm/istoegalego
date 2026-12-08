@@ -505,9 +505,9 @@
   }
  ],
  "descargas": {
-  "mp3": "https://github.com/ficiverson/istoegalego/releases/download/audios-v1/istoegalego_mp3.zip",
+  "mp3": "audio/istoegalego_mp3.zip",
   "mp3_mb": 222,
-  "ogg": "https://github.com/ficiverson/istoegalego/releases/download/audios-v1/istoegalego_ogg.zip",
+  "ogg": "audio/istoegalego_ogg.zip",
   "ogg_mb": 309
  }
 }
