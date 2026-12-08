@@ -87,6 +87,13 @@ p { margin: 0; }
 }
 .saltar:focus { top: 12px; }
 
+/* Barra de redes (igual que a de cuacfm.org) */
+.redes { background: var(--branco); border-bottom: 1px solid var(--lina); }
+.redes__lista { display: flex; gap: 22px; list-style: none; margin: 0 auto; padding-block: 8px; }
+.redes__lista a { display: grid; place-items: center; width: 28px; height: 28px; color: var(--atlantico); }
+.redes__lista a:hover { color: var(--bandeira); }
+.redes__lista svg { width: 22px; height: 22px; fill: currentColor; }
+
 /* Cabeceira */
 .cabeceira { background: var(--branco); border-bottom: 1px solid var(--lina); position: sticky; top: 0; z-index: 10; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 12px; }
@@ -245,7 +252,10 @@ p { margin: 0; }
 .pe { background: var(--branco); border-top: 1px solid var(--lina); margin-top: 48px; }
 .pe__dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: 32px; font-size: 1rem; color: var(--lousa); }
 .pe__marca { display: flex; align-items: center; gap: 14px; flex: 1 1 360px; }
-.pe__marca img { flex: 0 0 auto; }
+.pe__marca { flex-wrap: wrap; }
+.pe__cuac { flex: 0 0 auto; }
+.pe__cuac img { width: 280px; max-width: 100%; height: auto; }
+.pe__marca p { flex: 1 1 260px; }
 .pe__ligazons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .pe__cc img { display: block; }
 .pe__ligazons a { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--atlantico); text-decoration: none; }
