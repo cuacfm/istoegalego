@@ -89,10 +89,10 @@ p { margin: 0; }
 
 /* Barra de redes (igual que a de cuacfm.org) */
 .redes { background: var(--branco); border-bottom: 1px solid var(--lina); }
-.redes__lista { display: flex; gap: 22px; list-style: none; margin: 0 auto; padding-block: 8px; }
-.redes__lista a { display: grid; place-items: center; width: 28px; height: 28px; color: var(--atlantico); }
+.redes__lista { display: flex; gap: 4px; list-style: none; margin: 0 auto; padding-block: 4px; }
+.redes__lista a { display: grid; place-items: center; width: 26px; height: 26px; color: var(--atlantico); }
 .redes__lista a:hover { color: var(--bandeira); }
-.redes__lista svg { width: 22px; height: 22px; fill: currentColor; }
+.redes__lista svg { width: 16px; height: 16px; fill: currentColor; }
 
 /* Cabeceira */
 .cabeceira { background: var(--branco); border-bottom: 1px solid var(--lina); position: sticky; top: 0; z-index: 10; }
@@ -249,18 +249,20 @@ p { margin: 0; }
 .legal__data { color: var(--lousa); }
 
 /* Pé */
-.pe { background: var(--branco); border-top: 1px solid var(--lina); margin-top: 48px; }
-.pe__dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: 32px; font-size: 1rem; color: var(--lousa); }
-.pe__marca { display: flex; align-items: center; gap: 14px; flex: 1 1 360px; }
-.pe__marca { flex-wrap: wrap; }
+.pe { margin-top: 64px; background: var(--branco); border-top: 4px solid var(--millo); }
+.pe__arriba { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding-block: 36px; }
 .pe__cuac { flex: 0 0 auto; }
-.pe__cuac img { width: 280px; max-width: 100%; height: auto; }
-.pe__marca p { flex: 1 1 260px; }
-.pe__ligazons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.pe__cuac img { width: 240px; max-width: 100%; height: auto; }
+.pe__texto { flex: 1 1 320px; max-width: 56ch; font-size: 1rem; color: var(--lousa); }
+.pe__texto strong { color: var(--atlantico); }
+.pe__cc { flex: 0 0 auto; margin-left: auto; }
 .pe__cc img { display: block; }
-.pe__ligazons a { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--atlantico); text-decoration: none; }
-.pe__ligazons a:hover { text-decoration: underline; color: var(--bandeira); }
-.pe a { color: var(--atlantico); }
+.pe__abaixo { background: var(--atlantico); color: var(--s-galegotron); font-size: .95rem; }
+.pe__abaixo-dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-block: 14px; }
+.pe__ligazons { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.pe__ligazons a { display: inline-block; padding: 6px 0; color: var(--branco); font-weight: 700; text-decoration: none; }
+.pe__ligazons a:hover { color: var(--millo); text-decoration: underline; }
+@media (max-width: 640px) { .pe__cc { margin-left: 0; } }
 
 /* Reprodutor fixo */
 .reprodutor { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--atlantico); color: var(--branco); }
